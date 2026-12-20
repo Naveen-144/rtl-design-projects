@@ -1,0 +1,108 @@
+Time resolution is 1 ps
+
+========== TEST 1: RESET ==========
+PASS: Reset test (full=0, empty=1, data_out=00)
+PASS: TEST 1: RESET
+
+========== TEST 2: SINGLE WRITE AND READ ==========
+T=65 ns  WRITE 01 accepted (count=1)
+INFO: empty fell 55 ns after the write (4 rd_clk cycles)
+T=134 ns  READ  01 accepted, expected 01 (count=0)
+INFO: settled flags: occupancy=0 full=0 empty=1
+PASS: TEST 2: SINGLE WRITE AND READ
+
+========== TEST 3: READ WHEN EMPTY ==========
+T=287 ns  READ rejected (empty=1) dout=01
+T=301 ns  READ rejected (empty=1) dout=01
+T=315 ns  READ rejected (empty=1) dout=01
+T=329 ns  READ rejected (empty=1) dout=01
+T=343 ns  READ rejected (empty=1) dout=01
+INFO: settled flags: occupancy=0 full=0 empty=1
+PASS: TEST 3: READ WHEN EMPTY
+
+========== TEST 4: FILL AND OVERFLOW ==========
+T=495 ns  WRITE 02 accepted (count=1)
+T=505 ns  WRITE 03 accepted (count=2)
+T=515 ns  WRITE 04 accepted (count=3)
+T=525 ns  WRITE 05 accepted (count=4)
+T=535 ns  WRITE 06 accepted (count=5)
+T=545 ns  WRITE 07 accepted (count=6)
+T=555 ns  WRITE 08 accepted (count=7)
+T=565 ns  WRITE 09 accepted (count=8)
+T=575 ns  WRITE 0a rejected (full=1)
+T=585 ns  WRITE 0b rejected (full=1)
+T=595 ns  WRITE 0c rejected (full=1)
+T=605 ns  WRITE 0d rejected (full=1)
+INFO: settled flags: occupancy=8 full=1 empty=0
+PASS: TEST 4: FILL AND OVERFLOW
+
+========== TEST 5: DRAIN AND UNDERFLOW ==========
+T=764 ns  READ  02 accepted, expected 02 (count=7)
+T=778 ns  READ  03 accepted, expected 03 (count=6)
+T=792 ns  READ  04 accepted, expected 04 (count=5)
+T=806 ns  READ  05 accepted, expected 05 (count=4)
+T=820 ns  READ  06 accepted, expected 06 (count=3)
+T=834 ns  READ  07 accepted, expected 07 (count=2)
+T=848 ns  READ  08 accepted, expected 08 (count=1)
+T=862 ns  READ  09 accepted, expected 09 (count=0)
+T=875 ns  READ rejected (empty=1) dout=09
+T=889 ns  READ rejected (empty=1) dout=09
+T=903 ns  READ rejected (empty=1) dout=09
+T=917 ns  READ rejected (empty=1) dout=09
+INFO: settled flags: occupancy=0 full=0 empty=1
+PASS: TEST 5: DRAIN AND UNDERFLOW
+
+========== TEST 6: FULL RELEASE LATENCY ==========
+T=1065 ns  WRITE 0e accepted (count=1)
+T=1075 ns  WRITE 0f accepted (count=2)
+T=1085 ns  WRITE 10 accepted (count=3)
+T=1095 ns  WRITE 11 accepted (count=4)
+T=1105 ns  WRITE 12 accepted (count=5)
+T=1115 ns  WRITE 13 accepted (count=6)
+T=1125 ns  WRITE 14 accepted (count=7)
+T=1135 ns  WRITE 15 accepted (count=8)
+T=1282 ns  READ  0e accepted, expected 0e (count=7)
+INFO: full fell 35 ns after the read (3 wr_clk cycles)
+T=1338 ns  READ  0f accepted, expected 0f (count=6)
+T=1352 ns  READ  10 accepted, expected 10 (count=5)
+T=1366 ns  READ  11 accepted, expected 11 (count=4)
+T=1380 ns  READ  12 accepted, expected 12 (count=3)
+T=1394 ns  READ  13 accepted, expected 13 (count=2)
+T=1408 ns  READ  14 accepted, expected 14 (count=1)
+T=1422 ns  READ  15 accepted, expected 15 (count=0)
+INFO: settled flags: occupancy=0 full=0 empty=1
+PASS: TEST 6: FULL RELEASE LATENCY
+
+========== TEST 7: STREAM, WRITER FASTER THAN READER ==========
+INFO: settled flags: occupancy=0 full=0 empty=1
+INFO: stream totals: writes=104 reads=104
+PASS: TEST 7: STREAM, WRITER FASTER THAN READER
+
+========== TEST 8: STREAM, WRITER SLOWER THAN READER ==========
+INFO: settled flags: occupancy=0 full=0 empty=1
+INFO: stream totals: writes=164 reads=164
+PASS: TEST 8: STREAM, WRITER SLOWER THAN READER
+
+========== TEST 9: RESET DURING ACTIVITY ==========
+T=8745 ns  WRITE ca accepted (count=1)
+T=8755 ns  WRITE cb accepted (count=2)
+T=8765 ns  WRITE cc accepted (count=3)
+PASS: Reset test (full=0, empty=1, data_out=00)
+INFO: settled flags: occupancy=0 full=0 empty=1
+T=9095 ns  WRITE cd accepted (count=1)
+INFO: empty fell 55 ns after the write (4 rd_clk cycles)
+T=9164 ns  READ  cd accepted, expected cd (count=0)
+INFO: settled flags: occupancy=0 full=0 empty=1
+PASS: TEST 9: RESET DURING ACTIVITY
+
+====================================
+   ASYNC FIFO VERIFICATION REPORT
+====================================
+Writes accepted  : 168
+Writes rejected  : 37
+Reads accepted   : 165
+Reads rejected   : 334
+Total checks     : 526
+Total errors     : 0
+FINAL RESULT: ALL TESTS PASSED
+====================================
